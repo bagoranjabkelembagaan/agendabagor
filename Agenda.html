@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Kegiatan Bagian Organisasi</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            background-color: #1fcbe9; /* Warna latar belakang lembut */
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+            background-color: #ffffff; /* Warna latar belakang putih untuk kontainer */
+            border-radius: 8px; /* Sudut melengkung */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Bayangan halus */
+        }
+
+        h2 {
+            color: #000000; /* Warna teks judul */
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold; /* Teks label tebal */
+            color: #333; /* Warna teks label */
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            padding: 10px;
+            margin: 5px;
+            width: 100%;
+            border: 1px solid #ccc; /* Border abu-abu */
+            border-radius: 4px; /* Sudut melengkung */
+            transition: border-color 0.3s; /* Transisi border */
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus {
+            border-color: #007bff; /* Warna border saat fokus */
+            outline: none; /* Menghilangkan outline default */
+        }
+
+        #submit,
+        #kembali {
+            border: none;
+            background-color: #007bff; /* Warna tombol biru */
+            color: white;
+            width: 120px;
+            height: 40px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer; /* Menunjukkan bahwa tombol dapat diklik */
+            transition: background-color 0.3s; /* Transisi warna latar belakang */
+        }
+
+        #submit:hover,
+        #kembali:hover {
+            background-color: #0056b3; /* Warna tombol saat hover */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #007bff; /* Border tabel berwarna biru */
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            background-color: #3279c0; /* Warna latar belakang header tabel */
+        }
+
+        th {
+            background-color: #007bff; /* Warna latar belakang header tabel */
+            color: white; /* Warna teks header tabel */
+        }
+    </style>
+</head>
+
+<body>
+	<div class="container">
+		<form method="post" action="" name="contact-form" class="mb-4">
+			<center> 
+				<h2 >
+					<img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Lambang_Kota_Probolinggo.png"  width="50px" height="65px">
+					Agenda Kegiatan Bagian Organisasi</h2> 
+			</center>
+			<br>
+            <label>Tanggal</label>
+			<input type="date" name="Tanggal" >
+			<label>Perihal</label>
+			<input type="text" name="Perihal" >
+            <label>Jam</label>
+            <input type="text" name="Jam" >
+			<label>Tempat</label>
+			<input type="text" name="Tempat" >
+			<label>Keterangan</label>
+			<input type="text" name="Keterangan" >
+			<input type="submit" value="Submit" id="submit" class="btn-primary">
+			<input type="button" value="Kembali" onclick="window.location.href='index.html'" id="kembali">
+		</form>
+	</div>
+	<script>
+		const scriptURL = 'https://script.google.com/macros/s/AKfycbyMt1tKwolt0fwlQIz4Tit8baVqpG1zK3A-Rx4OJa5UTsZF57dlCpa6oA4xQwliii8mMQ/exec'
+
+		const form = document.forms['contact-form']
+
+		form.addEventListener('submit', e => {
+		e.preventDefault()
+		fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+		.then(response => alert("Thank you! your form is submitted successfully." ))
+		.then(() => { window.location.reload(); })
+		.catch(error => console.error('Error!', error.message))
+		})
+
+
+	</script>
+</body>
+
+</html>
